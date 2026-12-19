@@ -9,7 +9,7 @@ sudo apt install nginx
 ```
 
 ```
-http:localhost
+http://localhost
 ```
 
 ## Creating our own website
