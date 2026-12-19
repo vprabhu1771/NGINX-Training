@@ -1,3 +1,7 @@
+```
+https://ubuntu.com/tutorials/install-and-configure-nginx#1-overview
+```
+
 # **NGINX Setup on Ubuntu 24.04 LTS**
 
 NGINX is a high-performance web server and reverse proxy. You can use it to host:
