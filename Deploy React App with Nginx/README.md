@@ -18,6 +18,23 @@ sudo cp default reactapp
 ```bash
 sudo nano reactapp
 ```
+
+```
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+
+    server_name _;
+
+    root /var/www/html/my_app/dist;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+  }
+```
+
 ```bash
 sudo ln -s /etc/nginx/sites-available/reactapp /etc/nginx/sites-enabled/
 sudo nginx -t
