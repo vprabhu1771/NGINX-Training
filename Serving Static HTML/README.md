@@ -52,15 +52,22 @@ For this tutorial, we will make our site available on 81 port, not the standard 
 
 ```bash
 cd /etc/nginx/sites-enabled
+```
+
+```
+sudo nano tutorial
+```
+
+```
 sudo "${EDITOR:-vi}" tutorial
 ```
 
 ```
 server {
-       listen 81;
-       listen [::]:81;
+       listen 80;
+       listen [::]:80;
 
-       server_name example.ubuntu.com;
+       server_name _;
 
        root /var/www/tutorial;
        index index.html;
