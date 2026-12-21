@@ -88,11 +88,98 @@ To make our site working, simply restart Nginx service.
 sudo service nginx restart
 ```
 
+Your NGINX configuration listens on **port 81**, but you are accessing:
+
+`http://192.168.98.131/`
+
+This URL uses **port 80**, where the default NGINX welcome page is probably configured.
+
+You have two options.
+
+## **Option 1: Access using port 81**
+
+Keep your existing configuration and access:
+
+Recommended quick fix
+
+`http://192.168.98.131:81/`
+
+## **Option 2: Configure your tutorial website on port 80**
+
+If you want to access the website without specifying a port, change your configuration.
+
+**1. Open your NGINX configuration:**
 
 ```
-curl -I http://localhost:82/
+sudo nano /etc/nginx/sites-available/tutorial
 ```
 
+**2. Replace with:**
+
 ```
-curl -I http://192.168.98.131:82/
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name _;
+
+    root /var/www/tutorial;
+    index index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
 ```
+
+**3. Enable your website:**
+
+```
+sudo ln -s /etc/nginx/sites-available/tutorial /etc/nginx/sites-enabled/tutorial
+```
+
+If the link already exists, skip this command.
+
+**4. Disable the default NGINX website:**
+
+```
+sudo rm /etc/nginx/sites-enabled/default
+```
+
+**5. Test NGINX configuration:**
+
+```
+sudo nginx -t
+```
+
+**6. Restart NGINX:**
+
+```
+sudo systemctl restart nginx
+```
+
+**7. Check your HTML file:**
+
+```
+ls -la /var/www/tutorial/
+```
+
+Make sure `index.html` exists.
+
+**8. Open in browser:**
+
+**Tutorial Website**
+
+[**http://192.168.98.131/**](http://192.168.98.131/?utm_source=chatgpt.com)
+
+## **Troubleshooting**
+
+If it still shows the welcome page, run:
+
+```
+sudo nginx -T | grep -E 'listen|server_name|root'
+```
+
+This will show which server blocks NGINX is loading.
+
+**My recommendation:** Use port 80 for your tutorial website and disable the default NGINX configuration.
