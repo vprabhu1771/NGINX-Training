@@ -87,3 +87,12 @@ To make our site working, simply restart Nginx service.
 ```bash
 sudo service nginx restart
 ```
+
+
+```
+curl -I http://localhost:82/
+```
+
+```
+curl -I http://192.168.98.131:82/
+```
